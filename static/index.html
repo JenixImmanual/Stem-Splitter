@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StemSplit — AI-Powered Stem Separation</title>
+    <!-- Google Fonts: Outfit for Headings, Inter for Body -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <!-- Background Accents -->
+    <div class="bg-glow bg-glow-1"></div>
+    <div class="bg-glow bg-glow-2"></div>
+
+    <!-- Floating Music Notes Decoration Around Pages -->
+    <div class="music-notes-bg" aria-hidden="true">
+        <span class="bg-note n1">♪</span>
+        <span class="bg-note n2">♫</span>
+        <span class="bg-note n3">𝄞</span>
+        <span class="bg-note n4">♬</span>
+        <span class="bg-note n5">♩</span>
+        <span class="bg-note n6">♫</span>
+        <span class="bg-note n7">♪</span>
+        <span class="bg-note n8">♬</span>
+        <span class="bg-note n9">𝄞</span>
+        <span class="bg-note n10">♪</span>
+        <span class="bg-note n11">♫</span>
+        <span class="bg-note n12">♩</span>
+        <span class="bg-note n13">♬</span>
+        <span class="bg-note n14">♪</span>
+    </div>
+
+    <div class="app-container">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="logo">
+                <i class="fa-solid fa-scissors logo-icon"></i>
+                <span class="logo-text">Stem<span class="logo-accent">Split</span></span>
+            </div>
+            <div id="header-user-actions" class="header-actions">
+                <button id="history-toggle-btn" class="btn-text" title="View Processed Tracks">
+                    <i class="fa-solid fa-history"></i> History
+                </button>
+            </div>
+        </header>
+
+        <!-- Main Workspace -->
+        <main class="app-workspace">
+
+            <!-- SECTION -1: WELCOME STATE -->
+            <section id="state-welcome" class="view-state active">
+                <div class="welcome-card card">
+                    <div class="studio-eq" aria-hidden="true">
+                        <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+                    </div>
+                    <div class="welcome-badge">
+                        <i class="fa-solid fa-wave-square"></i> AI Audio Stem Separation
+                    </div>
+                    <h1 class="welcome-title">Studio <span class="logo-accent">Stem Separation</span></h1>
+                    <p class="welcome-subtitle">
+                        Isolate vocals, drums, bass, and melody with precision.
+                    </p>
+
+                    <div class="welcome-features">
+                        <div class="welcome-feature-item">
+                            <i class="fa-solid fa-sliders"></i>
+                            <span>2 &amp; 4 Stem Modes</span>
+                        </div>
+                        <div class="welcome-feature-item">
+                            <i class="fa-solid fa-gamepad"></i>
+                            <span>Mini-Game While Extracting</span>
+                        </div>
+                    </div>
+
+                    <button type="button" id="welcome-continue-btn" class="btn btn-primary welcome-cta-btn">
+                        <span>Get Started</span>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </div>
+                <p class="page-credit">Jenix Immanual - MCA - 2026 - SJC - Trichy</p>
+            </section>
+
+            <!-- SECTION 1: UPLOAD STATE -->
+            <section id="state-upload" class="view-state">
+                <div class="hero-section">
+                    <h1 class="hero-title">Extract Stems with Studio Clarity</h1>
+                    <p class="hero-subtitle">High-fidelity multi-track audio separation. Split vocals, drums, bass, and
+                        instrumentals in seconds, running completely on your device.</p>
+                </div>
+
+                <div class="quality-selector-container">
+                    <div class="quality-options">
+                        <label class="quality-option-card" id="quality-ft-label">
+                            <input type="radio" name="separation-model" id="model-ft" value="htdemucs_ft">
+                            <div class="option-content">
+                                <span class="option-title"><i class="fa-solid fa-wand-magic-sparkles"></i> High Fidelity
+                                    (Pristine)</span>
+                                <span class="option-desc">Uses fine-tuned Demucs for cleanest stems with minimal bleed.
+                                    Slower processing (4x longer).</span>
+                            </div>
+                        </label>
+                        <label class="quality-option-card active" id="quality-std-label">
+                            <input type="radio" name="separation-model" id="model-std" value="htdemucs" checked>
+                            <div class="option-content">
+                                <span class="option-title"><i class="fa-solid fa-bolt"></i> Fast (Standard)</span>
+                                <span class="option-desc">Uses standard Demucs. ~4x faster separation, great for quick
+                                    results.</span>
+                            </div>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="mode-selector-container">
+                    <div class="mode-options">
+                        <label class="mode-option-card active" id="mode-4stems-label">
+                            <input type="radio" name="extraction-stems" id="stems-4" value="4" checked>
+                            <div class="option-content">
+                                <span class="option-title"><i class="fa-solid fa-guitar"></i> 4 Stems Mode (Also good
+                                    seperation on Indian Rhythms comparing other stem seperators)</span>
+                                <span class="option-desc">Extract Vocals, Drums, Bass, and Other. Best for detailed
+                                    multi-track mixing; separates Indian rhythms into distinct percussive and melodic
+                                    stems.</span>
+                            </div>
+                        </label>
+                        <label class="mode-option-card" id="mode-2stems-label">
+                            <input type="radio" name="extraction-stems" id="stems-2" value="2">
+                            <div class="option-content">
+                                <span class="option-title"><i class="fa-solid fa-microphone-lines"></i> 2 Stems Mode
+                                </span>
+                                <span class="option-desc">Extract Vocals and Instrumental.</span>
+                            </div>
+                        </label>
+                    </div>
+                </div>
+
+                <div id="drop-zone" class="upload-card">
+                    <input type="file" id="file-input" accept="audio/*,video/*" hidden>
+                    <div class="upload-icon-container">
+                        <i class="fa-solid fa-cloud-arrow-up upload-icon animate-bounce"></i>
+                    </div>
+                    <h3 class="upload-prompt">Drag & drop your song here</h3>
+                    <p class="upload-or">or</p>
+                    <button id="browse-btn" class="btn btn-primary">Browse Files</button>
+                    <p class="upload-limits">Supports MP3, WAV, FLAC, M4A, OGG, MP4</p>
+                    <div class="extraction-notice">
+                        <i class="fa-solid fa-clock"></i>
+                        <span><strong>Note:</strong> It takes time and loads from <strong>0% to 100% for 4 to 5 times</strong>, so <strong>don't quit</strong>. It takes <strong>4 to 10 minutes</strong> according to the song time.</span>
+                    </div>
+                </div>
+                <p class="page-credit">Jenix Immanual - MCA - 2026 - SJC - Trichy</p>
+            </section>
+
+            <!-- SECTION 2: PROCESSING STATE -->
+            <section id="state-processing" class="view-state">
+                <div class="processing-layout">
+                    <!-- Left: Extraction Progress -->
+                    <div class="processing-card card">
+                        <div class="loader-container" id="processing-loader">
+                            <div class="spinner"></div>
+                            <div class="pulse-ring"></div>
+                        </div>
+                        <div class="complete-icon-container hidden" id="processing-complete-icon">
+                            <i class="fa-solid fa-circle-check"></i>
+                        </div>
+                        <h2 id="processing-title">Preparing your file...</h2>
+                        <p id="processing-subtitle" class="text-secondary">Uploading file to the separation engine...
+                        </p>
+
+                        <div class="progress-bar-container">
+                            <div id="progress-bar-fill" class="progress-bar-fill" style="width: 0%"></div>
+                        </div>
+                        <span id="progress-pct" class="progress-pct">0%</span>
+
+                        <div class="steps-tracker">
+                            <div class="step-item active" id="step-upload">
+                                <i class="fa-solid fa-circle-check step-icon"></i>
+                                <span>Upload</span>
+                            </div>
+                            <div class="step-line" id="line-1"></div>
+                            <div class="step-item" id="step-separate">
+                                <i class="fa-solid fa-spinner fa-spin step-icon-progress"></i>
+                                <i class="fa-solid fa-circle-check step-icon-done hidden"></i>
+                                <span>Separate</span>
+                            </div>
+                            <div class="step-line" id="line-2"></div>
+                            <div class="step-item" id="step-ready">
+                                <i class="fa-solid fa-music step-icon"></i>
+                                <span>Done</span>
+                            </div>
+                        </div>
+
+                        <div id="extraction-complete-actions" class="extraction-complete-actions hidden">
+                            <p class="continue-work-msg">Extraction complete! <strong>Continue to work</strong></p>
+                            <button id="continue-work-btn" class="btn btn-primary">
+                                <i class="fa-solid fa-sliders"></i> Continue to Work
+                            </button>
+                        </div>
+
+                        <!-- Small Flute Player Character at Bottom-Left with Flying Notations -->
+                        <div class="flute-player-corner" aria-hidden="true">
+                            <div class="flying-notes">
+                                <span class="fly-note fn1">♪</span>
+                                <span class="fly-note fn2">♫</span>
+                                <span class="fly-note fn3">♬</span>
+                            </div>
+                            <svg class="flute-svg" viewBox="0 0 110 100" width="78" height="72">
+                                <circle cx="42" cy="28" r="13" fill="#d99b6c" />
+                                <path d="M29 25 Q42 12 55 25 Q53 15 42 14 Q31 15 29 25Z" fill="#1e293b" />
+                                <path d="M24 44 Q42 38 60 44 L64 82 L20 82 Z" fill="#b48a28" />
+                                <!-- Flute -->
+                                <rect x="44" y="34" width="54" height="5" rx="2.5" fill="#e5c158" stroke="#78350f"
+                                    stroke-width="1" />
+                                <circle cx="62" cy="36.5" r="1.2" fill="#78350f" />
+                                <circle cx="72" cy="36.5" r="1.2" fill="#78350f" />
+                                <circle cx="82" cy="36.5" r="1.2" fill="#78350f" />
+                            </svg>
+                        </div>
+                    </div>
+
+                    <!-- Right: Tic-Tac-Toe Mini-Game while extracting -->
+                    <aside id="tictactoe-panel" class="tictactoe-card card hidden" aria-label="Tic Tac Toe Game">
+                        <div class="ttt-header">
+                            <div>
+                                <h3 class="ttt-title"><i class="fa-solid fa-gamepad"></i> Tic-Tac-Toe</h3>
+                                <p class="ttt-subtitle">Play while your stems extract</p>
+                            </div>
+                            <span class="ttt-badge">Live</span>
+                        </div>
+
+                        <div class="ttt-controls">
+                            <div class="ttt-control-group">
+                                <span class="ttt-control-label">Mode</span>
+                                <div class="ttt-pill-group">
+                                    <button type="button" class="ttt-pill-btn ttt-mode-btn active" data-mode="bot">
+                                        <i class="fa-solid fa-robot"></i> Bot
+                                    </button>
+                                    <button type="button" class="ttt-pill-btn ttt-mode-btn" data-mode="pvp">
+                                        <i class="fa-solid fa-user-group"></i> 2 Player
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div class="ttt-control-group" id="ttt-difficulty-row">
+                                <span class="ttt-control-label">Difficulty</span>
+                                <div class="ttt-pill-group">
+                                    <button type="button" class="ttt-pill-btn ttt-diff-btn"
+                                        data-difficulty="easy">Easy</button>
+                                    <button type="button" class="ttt-pill-btn ttt-diff-btn active"
+                                        data-difficulty="normal">Normal</button>
+                                    <button type="button" class="ttt-pill-btn ttt-diff-btn"
+                                        data-difficulty="hard">Hard</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="ttt-scoreboard">
+                            <div class="ttt-score-box">
+                                <span class="ttt-score-label ttt-x-label">Player X</span>
+                                <span id="ttt-score-x" class="ttt-score-val">0</span>
+                            </div>
+                            <div class="ttt-score-box">
+                                <span class="ttt-score-label">Draws</span>
+                                <span id="ttt-score-draw" class="ttt-score-val">0</span>
+                            </div>
+                            <div class="ttt-score-box">
+                                <span id="ttt-label-o" class="ttt-score-label ttt-o-label">Bot (O)</span>
+                                <span id="ttt-score-o" class="ttt-score-val">0</span>
+                            </div>
+                        </div>
+
+                        <div id="ttt-status" class="ttt-status">Your Turn (X)</div>
+
+                        <div class="ttt-board" role="grid" aria-label="Tic Tac Toe Board">
+                            <button type="button" class="ttt-cell" data-index="0" aria-label="Cell 1"></button>
+                            <button type="button" class="ttt-cell" data-index="1" aria-label="Cell 2"></button>
+                            <button type="button" class="ttt-cell" data-index="2" aria-label="Cell 3"></button>
+                            <button type="button" class="ttt-cell" data-index="3" aria-label="Cell 4"></button>
+                            <button type="button" class="ttt-cell" data-index="4" aria-label="Cell 5"></button>
+                            <button type="button" class="ttt-cell" data-index="5" aria-label="Cell 6"></button>
+                            <button type="button" class="ttt-cell" data-index="6" aria-label="Cell 7"></button>
+                            <button type="button" class="ttt-cell" data-index="7" aria-label="Cell 8"></button>
+                            <button type="button" class="ttt-cell" data-index="8" aria-label="Cell 9"></button>
+                        </div>
+
+                        <div class="ttt-footer-actions">
+                            <button type="button" id="ttt-new-round-btn" class="btn btn-secondary ttt-action-btn">
+                                <i class="fa-solid fa-rotate-right"></i> New Round
+                            </button>
+                            <button type="button" id="ttt-reset-score-btn" class="btn btn-secondary ttt-action-btn">
+                                <i class="fa-solid fa-trash-can"></i> Reset Score
+                            </button>
+                        </div>
+                    </aside>
+                </div>
+                <p class="page-credit">Jenix Immanual - MCA - 2026 - SJC - Trichy</p>
+            </section>
+
+            <!-- SECTION 3: PLAYER / RESULTS STATE -->
+            <section id="state-results" class="view-state">
+                <div class="results-layout">
+
+                    <!-- Player Header & Global Controls -->
+                    <div class="player-header card">
+                        <div class="track-info">
+                            <i class="fa-solid fa-music track-icon"></i>
+                            <div>
+                                <h2 id="player-track-title" class="track-title">loading_track.mp3</h2>
+                                <span class="badge">4 Stems Extracted</span>
+                            </div>
+                        </div>
+
+                        <!-- Global Transport Controls -->
+                        <div class="transport-controls">
+                            <div class="time-control">
+                                <span id="time-current" class="time-display">00:00</span>
+                                <input type="range" id="master-seekbar" class="master-seekbar" min="0" max="100"
+                                    value="0">
+                                <span id="time-total" class="time-display">00:00</span>
+                            </div>
+
+                            <div class="transport-buttons">
+                                <button id="play-pause-btn" class="btn-circle btn-primary" title="Play / Pause">
+                                    <i class="fa-solid fa-play play-icon"></i>
+                                    <i class="fa-solid fa-pause pause-icon hidden"></i>
+                                </button>
+
+                                <!-- A/B Toggle: Original vs Processed -->
+                                <div class="ab-compare-container">
+                                    <span class="toggle-label text-secondary">Original</span>
+                                    <label class="switch">
+                                        <input type="checkbox" id="ab-toggle" checked>
+                                        <span class="slider round"></span>
+                                    </label>
+                                    <span class="toggle-label text-accent font-semibold">Stems Mix</span>
+                                </div>
+
+                                <!-- Master Volume -->
+                                <div class="master-volume-container">
+                                    <i class="fa-solid fa-volume-high volume-icon" id="master-mute-btn"></i>
+                                    <input type="range" id="master-volume" class="volume-slider" min="0" max="1"
+                                        step="0.01" value="0.8">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Stem Mixing Desk -->
+                    <div class="mixing-desk">
+                        <!-- Stem Card Template -->
+
+                        <!-- VOCALS STEM (Purple) -->
+                        <div class="stem-card card stem-vocals" data-stem="vocals">
+                            <div class="stem-header">
+                                <div class="stem-identity">
+                                    <span class="stem-color-dot color-vocals"></span>
+                                    <h4 class="stem-name">Vocals</h4>
+                                </div>
+                                <div class="stem-quick-actions">
+                                    <button class="btn-solo stem-solo" title="Solo Vocals">S</button>
+                                    <button class="btn-mute stem-mute" title="Mute Vocals">M</button>
+                                </div>
+                            </div>
+
+                            <div class="stem-body">
+                                <div class="waveform-container">
+                                    <canvas class="waveform-canvas" id="canvas-vocals"></canvas>
+                                    <div class="waveform-loading-overlay">
+                                        <div class="small-spinner"></div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="stem-controls">
+                                <div class="control-group">
+                                    <span class="control-label"><i class="fa-solid fa-volume-low"></i> Volume</span>
+                                    <input type="range" class="fader stem-volume" min="0" max="1" step="0.01"
+                                        value="0.8">
+                                </div>
+                                <div class="control-group">
+                                    <span class="control-label"><i class="fa-solid fa-arrows-left-right"></i> Pan</span>
+                                    <input type="range" class="panner stem-pan" min="-1" max="1" step="0.1" value="0">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- DRUMS STEM (Green) -->
+                        <div class="stem-card card stem-drums" data-stem="drums">
+                            <div class="stem-header">
+                                <div class="stem-identity">
+                                    <span class="stem-color-dot color-drums"></span>
+                                    <h4 class="stem-name">Drums</h4>
+                                </div>
+                                <div class="stem-quick-actions">
+                                    <button class="btn-solo stem-solo" title="Solo Drums">S</button>
+                                    <button class="btn-mute stem-mute" title="Mute Drums">M</button>
+                                </div>
+                            </div>
+
+                            <div class="stem-body">
+                                <div class="waveform-container">
+                                    <canvas class="waveform-canvas" id="canvas-drums"></canvas>
+                                    <div class="waveform-loading-overlay">
+                                        <div class="small-spinner"></div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="stem-controls">
+                                <div class="control-group">
+                                    <span class="control-label"><i class="fa-solid fa-volume-low"></i> Volume</span>
+                                    <input type="range" class="fader stem-volume" min="0" max="1" step="0.01"
+                                        value="0.8">
+                                </div>
+                                <div class="control-group">
+                                    <span class="control-label"><i class="fa-solid fa-arrows-left-right"></i> Pan</span>
+                                    <input type="range" class="panner stem-pan" min="-1" max="1" step="0.1" value="0">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- BASS STEM (Orange) -->
+                        <div class="stem-card card stem-bass" data-stem="bass">
+                            <div class="stem-header">
+                                <div class="stem-identity">
+                                    <span class="stem-color-dot color-bass"></span>
+                                    <h4 class="stem-name">Bass</h4>
+                                </div>
+                                <div class="stem-quick-actions">
+                                    <button class="btn-solo stem-solo" title="Solo Bass">S</button>
+                                    <button class="btn-mute stem-mute" title="Mute Bass">M</button>
+                                </div>
+                            </div>
+
+                            <div class="stem-body">
+                                <div class="waveform-container">
+                                    <canvas class="waveform-canvas" id="canvas-bass"></canvas>
+                                    <div class="waveform-loading-overlay">
+                                        <div class="small-spinner"></div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="stem-controls">
+                                <div class="control-group">
+                                    <span class="control-label"><i class="fa-solid fa-volume-low"></i> Volume</span>
+                                    <input type="range" class="fader stem-volume" min="0" max="1" step="0.01"
+                                        value="0.8">
+                                </div>
+                                <div class="control-group">
+                                    <span class="control-label"><i class="fa-solid fa-arrows-left-right"></i> Pan</span>
+                                    <input type="range" class="panner stem-pan" min="-1" max="1" step="0.1" value="0">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- OTHER STEM (Amber) -->
+                        <div class="stem-card card stem-other" data-stem="other">
+                            <div class="stem-header">
+                                <div class="stem-identity">
+                                    <span class="stem-color-dot color-other"></span>
+                                    <h4 class="stem-name">Other (Melody)</h4>
+                                </div>
+                                <div class="stem-quick-actions">
+                                    <button class="btn-solo stem-solo" title="Solo Other">S</button>
+                                    <button class="btn-mute stem-mute" title="Mute Other">M</button>
+                                </div>
+                            </div>
+
+                            <div class="stem-body">
+                                <div class="waveform-container">
+                                    <canvas class="waveform-canvas" id="canvas-other"></canvas>
+                                    <div class="waveform-loading-overlay">
+                                        <div class="small-spinner"></div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="stem-controls">
+                                <div class="control-group">
+                                    <span class="control-label"><i class="fa-solid fa-volume-low"></i> Volume</span>
+                                    <input type="range" class="fader stem-volume" min="0" max="1" step="0.01"
+                                        value="0.8">
+                                </div>
+                                <div class="control-group">
+                                    <span class="control-label"><i class="fa-solid fa-arrows-left-right"></i> Pan</span>
+                                    <input type="range" class="panner stem-pan" min="-1" max="1" step="0.1" value="0">
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <!-- Export Desk -->
+                    <div class="export-desk card">
+                        <h3>Download Separated Audio</h3>
+                        <p class="text-secondary text-sm">Select the stems you wish to export, then choose your format.
+                        </p>
+
+                        <div class="export-selection-grid">
+                            <label class="checkbox-container">
+                                <input type="checkbox" class="export-stem-check" value="vocals" checked>
+                                <span class="checkmark color-vocals"></span>
+                                Vocals
+                            </label>
+                            <label class="checkbox-container">
+                                <input type="checkbox" class="export-stem-check" value="drums" checked>
+                                <span class="checkmark color-drums"></span>
+                                Drums
+                            </label>
+                            <label class="checkbox-container">
+                                <input type="checkbox" class="export-stem-check" value="bass" checked>
+                                <span class="checkmark color-bass"></span>
+                                Bass
+                            </label>
+                            <label class="checkbox-container">
+                                <input type="checkbox" class="export-stem-check" value="other" checked>
+                                <span class="checkmark color-other"></span>
+                                Other
+                            </label>
+                        </div>
+
+                        <div class="format-selector-container">
+                            <span class="format-label"><i class="fa-solid fa-sliders"></i> Output Format:</span>
+                            <div class="format-options">
+                                <label class="format-option-label active" id="format-mp3-label">
+                                    <input type="radio" name="download-format" id="format-mp3" value="mp3" checked>
+                                    <span>MP3 (320kbps)</span>
+                                </label>
+                                <label class="format-option-label" id="format-wav-label">
+                                    <input type="radio" name="download-format" id="format-wav" value="wav">
+                                    <span>WAV (Lossless WAV)</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="export-actions">
+                            <button id="download-zip-btn" class="btn btn-secondary">
+                                <i class="fa-solid fa-file-zipper"></i> Download Stems (.zip)
+                            </button>
+                            <button id="download-mix-btn" class="btn btn-primary">
+                                <i class="fa-solid fa-wand-magic-sparkles"></i> Mix & Download
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Split Another Song -->
+                    <div class="bottom-actions">
+                        <button id="split-another-btn" class="btn btn-text">
+                            <i class="fa-solid fa-arrow-left"></i> Split Another Track
+                        </button>
+                    </div>
+
+                </div>
+            </section>
+
+        </main>
+
+        <!-- HISTORY DRAWER (Sidebar) -->
+        <aside id="history-drawer" class="history-drawer">
+            <div class="drawer-header">
+                <h3>Track History</h3>
+                <button id="history-close-btn" class="btn-circle btn-icon-only">
+                    <i class="fa-solid fa-times"></i>
+                </button>
+            </div>
+            <div class="drawer-body">
+                <ul id="history-list" class="history-list">
+                    <!-- History items will be inserted dynamically -->
+                </ul>
+                <div id="history-empty" class="history-empty-state">
+                    <i class="fa-solid fa-folder-open empty-icon"></i>
+                    <p>No tracks processed yet.</p>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Backdrop for Drawer on Mobile -->
+        <div id="drawer-backdrop" class="drawer-backdrop"></div>
+
+        <!-- Footer -->
+        <footer class="app-footer">
+            <p>Powered by Flask + Demucs. Works completely locally with sample-accurate sync.</p>
+        </footer>
+    </div>
+
+    <!-- Error/Notification Toast -->
+    <div id="toast" class="toast hidden">
+        <i class="fa-solid fa-circle-exclamation toast-icon"></i>
+        <span id="toast-message">An error occurred</span>
+    </div>
+
+    <!-- Scripts -->
+    <script type="module" src="js/app.js"></script>
+</body>
+
+</html>
